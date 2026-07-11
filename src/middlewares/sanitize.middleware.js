@@ -28,9 +28,10 @@ const sanitizeValue = (value) => {
   }
 
   if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, val]) => [key, sanitizeValue(val)]),
-    );
+    for (const [key, val] of Object.entries(value)) {
+      value[key] = sanitizeValue(val);
+    }
+    return value;
   }
 
   return value;
@@ -46,8 +47,14 @@ const sanitizeBody = (req, res, next) => {
   }
 
   req.body = sanitizeValue(req.body || {});
-  req.query = sanitizeValue(req.query || {});
-  req.params = sanitizeValue(req.params || {});
+
+  if (req.query) {
+    sanitizeValue(req.query);
+  }
+
+  if (req.params) {
+    sanitizeValue(req.params);
+  }
 
   next();
 };
