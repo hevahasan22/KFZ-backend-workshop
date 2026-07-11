@@ -51,8 +51,6 @@ const legalSchema = new mongoose.Schema(
   },
 );
 
-legalSchema.index({ type: 1 }, { unique: true });
-
 const Legal = mongoose.model("Legal", legalSchema);
 
 export default Legal;

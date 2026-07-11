@@ -9,6 +9,8 @@ const requiredEnvVars = [
   "CLIENT_URL",
   "JWT_SECRET",
   "JWT_EXPIRES_IN",
+  "JWT_ISSUER",
+  "JWT_AUDIENCE",
 ];
 
 requiredEnvVars.forEach((key) => {
@@ -25,6 +27,8 @@ const env = {
 
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN,
+  jwtIssuer: process.env.JWT_ISSUER,
+  jwtAudience: process.env.JWT_AUDIENCE,
 
   adminName: process.env.ADMIN_NAME,
   adminEmail: process.env.ADMIN_EMAIL,

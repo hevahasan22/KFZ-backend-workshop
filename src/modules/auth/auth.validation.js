@@ -1,12 +1,19 @@
 import Joi from "joi";
 
 export const registerSchema = Joi.object({
-  fullName: Joi.string().trim().min(2).max(80).required().messages({
-    "string.empty": "Full name is required",
-    "string.min": "Full name must be at least 2 characters",
-    "string.max": "Full name must not exceed 80 characters",
-    "any.required": "Full name is required",
-  }),
+  fullName: Joi.string()
+    .trim()
+    .pattern(/^[^<>]*$/)
+    .min(2)
+    .max(80)
+    .required()
+    .messages({
+      "string.empty": "Full name is required",
+      "string.pattern.base": "Full name must not contain HTML characters",
+      "string.min": "Full name must be at least 2 characters",
+      "string.max": "Full name must not exceed 80 characters",
+      "any.required": "Full name is required",
+    }),
 
   email: Joi.string().trim().lowercase().email().max(120).required().messages({
     "string.empty": "Email is required",

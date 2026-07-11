@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { randomUUID } from "crypto";
 import User from "../users/user.model.js";
 import ApiError from "../../utils/ApiError.js";
 import env from "../../config/env.js";
@@ -12,6 +13,9 @@ const signToken = (user) => {
     env.jwtSecret,
     {
       expiresIn: env.jwtExpiresIn,
+      issuer: env.jwtIssuer,
+      audience: env.jwtAudience,
+      jwtid: randomUUID(),
     },
   );
 };

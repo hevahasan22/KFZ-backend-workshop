@@ -23,7 +23,15 @@ export const protect = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "You are not logged in");
   }
 
-  const decoded = jwt.verify(token, env.jwtSecret);
+  let decoded;
+  try {
+    decoded = jwt.verify(token, env.jwtSecret, {
+      issuer: env.jwtIssuer,
+      audience: env.jwtAudience,
+    });
+  } catch (err) {
+    throw new ApiError(401, "Invalid or expired token");
+  }
 
   const user = await User.findById(decoded.userId);
 

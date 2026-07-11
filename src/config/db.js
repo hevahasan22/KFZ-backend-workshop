@@ -1,6 +1,8 @@
 import mongoose from "mongoose";
 import env from "./env.js";
 
+mongoose.set("strictQuery", true);
+
 const connectDB = async () => {
   try {
     const connection = await mongoose.connect(env.mongoUri);

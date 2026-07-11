@@ -9,9 +9,14 @@ import {
 
 const cookieOptions = {
   httpOnly: true,
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "strict" : "lax",
   secure: process.env.NODE_ENV === "production",
   path: "/",
+};
+
+const sessionCookieOptions = {
+  ...cookieOptions,
+  maxAge: 24 * 60 * 60 * 1000,
 };
 
 export const registerCustomer = asyncHandler(async (req, res) => {
@@ -19,10 +24,7 @@ export const registerCustomer = asyncHandler(async (req, res) => {
 
   return res
     .status(201)
-    .cookie("accessToken", result.token, {
-      ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    })
+    .cookie("accessToken", result.token, sessionCookieOptions)
     .json(new ApiResponse(201, "Customer registered successfully", result));
 });
 
@@ -31,10 +33,7 @@ export const login = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .cookie("accessToken", result.token, {
-      ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    })
+    .cookie("accessToken", result.token, sessionCookieOptions)
     .json(new ApiResponse(200, "Login successful", result));
 });
 
@@ -43,10 +42,7 @@ export const adminLogin = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .cookie("accessToken", result.token, {
-      ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    })
+    .cookie("accessToken", result.token, sessionCookieOptions)
     .json(new ApiResponse(200, "Admin login successful", result));
 });
 
